@@ -247,5 +247,8 @@ open knime, the new nodes are now displayed in the Node Repository
 
  ![Node Repository](http://i.imgur.com/CHIIJ5i.jpg)
 
+You can now use the nodes, the code is displayed in the documentation:
+
+![Workbench](http://i.imgur.com/o6FJiu5.jpg)
 
 
