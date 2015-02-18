@@ -241,4 +241,11 @@ generated/dist/com.github.lindenb.xsltsandbox_2015.02.18.jar
 ```
 The file generated/dist/com.github.lindenb.xsltsandbox_2015.02.18.jar is the file to move to `${knime.root}/plugins`
 
+(At the time of writing I put the jar at http://cardioserve.nantes.inserm.fr/~lindenb/knime/fasta/ )
+
+open knime, the new nodes are now displayed in the Node Repository
+
+ ![Node Repository](http://i.imgur.com/CHIIJ5i.jpg)
+
+
 
