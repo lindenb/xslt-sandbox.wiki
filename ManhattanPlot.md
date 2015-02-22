@@ -1,6 +1,6 @@
 # Motivation
 
-On friday, I saw My colleague  [@_b_l_k_](http://twitter.com/_b_l_k_) starting writing [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) XML code to draw a [Manhattan plot](https://en.wikipedia.org/wiki/Manhattan_plot). I told him that a better idea would be to  describe the data using XML and to transform the __XML__ to __SVG__ using __XSLT__. 
+On friday, I saw my colleague  [@_b_l_k_](http://twitter.com/_b_l_k_) starting writing [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics)+XML code to draw a [Manhattan plot](https://en.wikipedia.org/wiki/Manhattan_plot). I told him that a better idea would be to  describe the data using XML and to transform the __XML__ to __SVG__ using __XSLT__. 
 
 So, let's do this. I put the XSLT stylesheet on github at https://github.com/lindenb/xslt-sandbox/blob/master/stylesheets/bio/manhattan.xsl . And the model of data would look like this (I took the data from  [@genetics_blog](http://twitter.com/genetics_blog)'s http://www.gettinggeneticsdone.com/2011/04/annotated-manhattan-plots-and-qq-plots.html .
 
@@ -86,11 +86,20 @@ We use the SVG attribute __transform__ to __translate__ the current chromosome i
   <xsl:template name="plotChromosomes">
     <xsl:param name="previous"/>
     <xsl:param name="node"/>
+(...)
+      <xsl:attribute name="transform">
+        <xsl:text>translate(</xsl:text>
+        <xsl:value-of select="(number($previous) div number($genomeSize)) * $width"/>
+        <xsl:text>,0)</xsl:text>
+      </xsl:attribute>
+
 ```
 we plot each SNP:
 
 ```xslt
-<xsl:apply-templates select="$node" mode="plot"/>
+      <svg:g style="fill-opacity:0.5;">
+        <xsl:apply-templates select="data" mode="plot"/>
+      </svg:g>
 ```
 
 and we plot  the remaining chromosomes, if any :
@@ -103,7 +112,7 @@ and we plot  the remaining chromosomes, if any :
       </xsl:call-template>
     </xsl:if>
 ```
-to plot each snp, we the the X coordinate in the current chromosome:
+to plot each __SNP__, we get the __X__ coordinate in the current chromosome:
 
 ```xslt
   <xsl:template match="data" mode="x">
@@ -117,7 +126,7 @@ to plot each snp, we the the X coordinate in the current chromosome:
   </xsl:template>
 ```
 
-and the y coordinate:
+and the __Y__ coordinate:
 
 ```xslt
   <xsl:template match="data" mode="y">
@@ -125,7 +134,7 @@ and the y coordinate:
   </xsl:template>
 ```
 
-we can also wrap the data in a hyperlink if a @rs attribute exists:
+we can also wrap the data in a __hyperlink__ if a __@rs__ attribute exists:
 
 ```xslt
     <xsl:choose>
@@ -142,7 +151,7 @@ we can also wrap the data in a hyperlink if a @rs attribute exists:
       </xsl:otherwise>
     </xsl:choose>
 ```
-we plot the SNP itself:
+we plot the SNP itself, as a circle:
 
 ```xslt
   <xsl:template match="data" mode="plotshape">
@@ -157,17 +166,6 @@ we plot the SNP itself:
   </xsl:template>
 ```
 
-
-
-
-
-
-
-
-
-
-
-
 # Result:
 
 ```
@@ -175,3 +173,5 @@ $ xsltproc manhattan.xsl model.xml > plot.svg
 ```
 
 ![Plot](http://i.imgur.com/HrGjouY.jpg)
+
+
