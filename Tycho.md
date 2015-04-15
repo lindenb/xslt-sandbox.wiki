@@ -90,6 +90,8 @@ awk -f tycho-csv2rdf.awk MEASLES_Cases_1909-2001.csv  |\
 
 ```
 
+![tycho](http://i.imgur.com/gBZCVTX.png)
+
 ## See also
 * https://www.tycho.pitt.edu/
 * @biomickwatson's : https://biomickwatson.wordpress.com/2015/04/09/recreating-a-famous-visualisation/
